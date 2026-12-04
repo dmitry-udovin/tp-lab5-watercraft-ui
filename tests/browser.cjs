@@ -66,7 +66,7 @@ const path=require('node:path');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await page.screenshot({path:path.join(shots,'mobile.png'),fullPage:true});check('Мобильная ширина 390 px без горизонтального переполнения');
  assert.deepEqual(errors,[]);check('Ошибок JavaScript в браузере не обнаружено');
- const report='# Проверка лабораторных № 6 и № 7\n\nChrome '+await browser.version()+'. Проверка выполнена через Playwright в отдельном чистом профиле, сервер localhost:8767.\n\n'+passed.map(s=>'- '+s+'.').join('\n')+'\n\nСнимки: `lab6-screenshots/list.png`, `editor.png`, `mobile.png`.\n\nМодель отдельно проверена 15 тестами Node.js (`node --test tests/model.test.cjs`).\n';
+ const report='# Проверка лабораторных № 6 и № 7\n\nChrome '+await browser.version()+'. Проверка выполнена через Playwright в отдельном чистом профиле, сервер localhost:8767.\n\n'+passed.map(s=>'- '+s+'.').join('\n')+'\n\nСнимки: `lab6-screenshots/list.png`, `editor.png`, `mobile.png`.\n\nМодель отдельно проверена 16 тестами Node.js (`node --test tests/model.test.cjs`).\n';
  fs.writeFileSync('docs/lab6-testing.md',report);
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1);});

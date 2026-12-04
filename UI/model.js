@@ -100,6 +100,7 @@
       const index = this._objects.findIndex(item => item.id === id);
       if (index === -1) return false;
       const edited = { ...this._objects[index], ...patch };
+      if (patch.photoLink === null) delete edited.photoLink;
       if (!this.validateObj(edited)) return false;
       this._objects[index] = this._clone(edited);
       return true;

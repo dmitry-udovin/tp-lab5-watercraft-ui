@@ -116,7 +116,7 @@
   $('delete-dialog').addEventListener('close',()=>{if($('delete-dialog').returnValue==='delete'&&deleting)mutate('removeObj',deleting);deleting=null;});
   $('booking-form').addEventListener('submit',e=>{
     e.preventDefault();const raw=Object.fromEntries(new FormData(e.target));
-    if (!raw.photoLink) delete raw.photoLink;
+    if (!raw.photoLink) { if (editing) raw.photoLink = null; else delete raw.photoLink; }
     const patch={...raw,startAt:new Date(raw.startAt),durationHours:Number(raw.durationHours),people:Number(raw.people),hourlyRate:Number(raw.hourlyRate)};
     if(patch.startAt.getTime()<Date.now()+7200000){view.message('Бронирование доступно не ранее чем через 2 часа.');return;}
     const capacity={'Сапборд':1,'Лодка':3,'Катамаран':4,'Рафт':6,'Катер':5};

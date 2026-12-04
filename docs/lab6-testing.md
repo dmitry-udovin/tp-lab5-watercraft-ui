@@ -15,4 +15,4 @@ Chrome 158.0.8127.107. Проверка выполнена через Playwright
 
 Снимки: `lab6-screenshots/list.png`, `editor.png`, `mobile.png`.
 
-Модель отдельно проверена 15 тестами Node.js (`node --test tests/model.test.cjs`).
+Модель отдельно проверена 16 тестами Node.js (`node --test tests/model.test.cjs`).

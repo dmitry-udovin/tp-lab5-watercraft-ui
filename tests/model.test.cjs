@@ -152,3 +152,11 @@ test('save/restore обрабатывают отказ хранилища', () =
   assert.equal(model.save(failed),false);assert.equal(model.restore(failed),false);
   assert.equal(model.getObjs().length,1);
 });
+
+test('editObj удаляет необязательную фотографию через null', () => {
+  const {BookingCollection, ObjInf} = require('../UI/model.js');
+  const list = new BookingCollection(ObjInf);
+  assert.equal(list.editObj('1001', {photoLink: 'https://example.com/boat.png'}), true);
+  assert.equal(list.editObj('1001', {photoLink: null}), true);
+  assert.equal(Object.hasOwn(list.getObj('1001'), 'photoLink'), false);
+});
