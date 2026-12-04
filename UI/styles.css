@@ -214,3 +214,9 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; accent-colo
   .card, .stat { break-inside: avoid; }
   .button, button { color: #243449; background: white; border-color: #adb7c4; }
 }
+
+[hidden] { display:none !important; }
+dialog { max-width:540px; border:1px solid #aebdce; border-radius:8px; padding:24px; }
+dialog::backdrop { background:#24344988; }
+#message:empty {display:none;}
+.record-actions {display:flex;flex-wrap:wrap;gap:8px;}
